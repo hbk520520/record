@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>我的想法记录</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 1rem;
+        }
+
+        .form-box {
+            background: #f9f9f9;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            margin-bottom: 0.5rem;
+            padding: 0.5rem;
+            box-sizing: border-box;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        button {
+            padding: 0.5rem 1rem;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .note {
+            border: 1px solid #eee;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 8px;
+        }
+
+        .note-title {
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        a {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        .logout {
+            background: #dc3545;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <h1>💡 想法记录器</h1>
+        <a href="/logout" class="logout">退出</a>
+    </div>
+
+    <div class="form-box">
+        <h3>记录新想法</h3>
+        <form method="post" action="/add" enctype="multipart/form-data">
+            <input type="text" name="title" placeholder="标题 (可选)">
+            <textarea name="content" rows="4" placeholder="写下你的想法..."></textarea>
+            <div>上传 PDF: <input type="file" name="file"></div>
+            <button type="submit">保存</button>
+        </form>
+    </div>
+
+    <h3>历史记录</h3>
+    {% for note in notes %}
+    <div class="note">
+        <div class="note-title">{{ note.title if note.title else '无标题' }}</div>
+        <div class="note-content">{{ note.content }}</div>
+        {% if note.file %}
+        <div style="margin-top: 0.5rem;">
+            📎 <a href="/uploads/{{ note.file }}" target="_blank">{{ note.file }}</a>
+        </div>
+        {% endif %}
+    </div>
+    {% else %}
+    <p>还没有记录，快去写点什么吧！</p>
+    {% endfor %}
+</body>
+
+</html>
